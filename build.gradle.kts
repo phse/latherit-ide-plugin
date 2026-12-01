@@ -58,6 +58,11 @@ intellijPlatform {
             untilBuild = provider { null }
         }
         changeNotes = """
+            <h3>1.4.0</h3>
+            <ul>
+              <li><b>Cancel a running request</b>: while a request runs, <i>Send</i> becomes <i>Cancel</i> (also ⌘↵ / Ctrl+Enter).
+                  Cancelling a test or load test no longer waits for a hanging request.</li>
+            </ul>
             <h3>1.3.1</h3>
             <ul>
               <li>Sidebar module: double-click the project in the tree to open its overview (environments, properties,

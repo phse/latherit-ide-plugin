@@ -675,6 +675,21 @@ KAPITEL = [
                         ],
                         "erwartet": ["Nach etwa 1 s Meldung „Zeitüberschreitung: GET http://localhost:8088/http/delay/3000 …“."],
                     },
+                    {
+                        "id": "H-12", "titel": "Laufenden Request abbrechen", "tag": "neu 1.4.0",
+                        "schritte": [
+                            f"GET `{S}/http/delay/30000` senden.",
+                            "Sofort auf **Abbrechen** klicken (der Button steht während des Laufs anstelle von **Senden**).",
+                            "Erneut senden und diesmal mit ⌘↵ (Ctrl+Enter) abbrechen.",
+                            "Den Request über das Test-Case-Symbol (Tooltip „Als Step in einen Test-Case übernehmen“) übernehmen, den Test-Case starten "
+                            "und im Test-Case auf **Abbrechen** klicken.",
+                        ],
+                        "erwartet": [
+                            "Schritt 2 und 3: Die Antwort zeigt sofort „Abgebrochen“, der Button heißt wieder **Senden** "
+                            "und lässt sich gleich wieder nutzen.",
+                            "Schritt 4: Der Lauf endet sofort mit „Abgebrochen“, nicht erst nach 30 s.",
+                        ],
+                    },
                 ],
             },
             {

@@ -58,7 +58,7 @@ In the LatherIt tab these go to LatherIt, even where the IDE uses them itself. O
 
 | Shortcut (macOS) | Action |
 | --- | --- |
-| ⌘↵ | Send request, run test or load test, start or stop mock |
+| ⌘↵ | Send request, run test or load test, start or stop mock; while running: cancel |
 | ⇧⌘N | New REST request |
 | ⌘I | Import WSDL / OpenAPI |
 | ⌘B | Put request on the Board or remove it |
