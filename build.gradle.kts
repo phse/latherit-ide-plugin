@@ -58,6 +58,10 @@ intellijPlatform {
             untilBuild = provider { null }
         }
         changeNotes = """
+            <h3>1.4.1</h3>
+            <ul>
+              <li>Fixed: 1.4.0 did not run in IDEs 2026.2 (NoSuchClassError for FileEditorManager.Companion).</li>
+            </ul>
             <h3>1.4.0</h3>
             <ul>
               <li><b>Cancel a running request</b>: while a request runs, <i>Send</i> becomes <i>Cancel</i> (also ⌘↵ / Ctrl+Enter).
@@ -163,9 +167,23 @@ intellijPlatform {
     pluginVerification {
         ides {
             platformLocalPath?.let { local(it) }
+            // Älteste unterstützte Version: 1.4.0 lief dort nicht (FileEditorManager.Companion, 2026-12-03)
+            create(IntelliJPlatformType.PhpStorm, providers.gradleProperty("platformVersion").get())
             // Neueste EAP: Der Marketplace prüft auch neuere Builds und meldet dort Deprecations
             create(IntelliJPlatformType.PhpStorm, providers.gradleProperty("verifyNewestVersion").get())
         }
+    }
+}
+
+// Release nie gegen die lokale IDE bauen: 1.4.0 war gegen 2026.3 gebaut und lief unter 2026.2 nicht
+// (FileEditorManager.Companion, 2026-12-03). Vor dem Veröffentlichen local.properties wegbenennen.
+tasks.named("publishPlugin") {
+    // Plain value, not the script variable: doFirst must not reference the script (configuration cache).
+    val localPlatform = platformLocalPath != null
+    doFirst {
+        if (localPlatform) throw GradleException(
+            "platformLocalPath is set (local.properties): rename local.properties and rebuild against platformVersion before publishing."
+        )
     }
 }
 

@@ -13,6 +13,7 @@ import com.intellij.ide.FileIconProvider
 import com.intellij.openapi.util.text.HtmlChunk
 import com.intellij.openapi.fileEditor.impl.EditorTabTitleProvider
 import com.intellij.ide.projectView.impl.ProjectViewState
+import com.intellij.openapi.components.service
 import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.fileEditor.ex.FileEditorManagerEx
 import com.intellij.openapi.project.DumbService
@@ -172,13 +173,13 @@ class LatherItSidebar(private val project: Project) :
     fun enableFor(file: VirtualFile) {
         state.projectUrl = file.url
         enabled = true
-        FileEditorManager.getInstance(project).closeFile(file)
+        project.service<FileEditorManager>().closeFile(file)
     }
 
     /** Titel/Art aller Knoten aus dem Baum: offene Tabs umbenennen, Tabs gelöschter Knoten schließen. */
     fun syncNodes(projectFile: VirtualFile, nodes: List<NodeInfo>) {
         val byId = nodes.associateBy { it.id }
-        val editors = FileEditorManager.getInstance(project) as FileEditorManagerEx
+        val editors = project.service<FileEditorManager>() as FileEditorManagerEx
         val prefix = "${projectFile.url}#"
         for ((key, file) in nodeFiles.entries.toList()) {
             if (!key.startsWith(prefix)) continue
@@ -233,7 +234,7 @@ class LatherItSidebar(private val project: Project) :
 
         /** Titel gleichnamiger Tabs neu berechnen (siehe [LatherItNodeTabTitleProvider]). */
         fun refreshTwins(project: Project, name: String) {
-            val editors = FileEditorManager.getInstance(project) as FileEditorManagerEx
+            val editors = project.service<FileEditorManager>() as FileEditorManagerEx
             editors.openFiles.filter { it is LatherItNodeFile && it.name == name }.forEach { editors.updateFilePresentation(it) }
         }
     }
@@ -276,7 +277,7 @@ class LatherItNodeFile(val projectFile: VirtualFile, val nodeId: String, title: 
 class LatherItNodeTabTitleProvider : EditorTabTitleProvider, DumbAware {
     override fun getEditorTabTitle(project: Project, file: VirtualFile): String? {
         if (file !is LatherItNodeFile) return null
-        val twins = FileEditorManager.getInstance(project).openFiles
+        val twins = project.service<FileEditorManager>().openFiles
             .filterIsInstance<LatherItNodeFile>()
             .filter { it !== file && it.name == file.name }
         if (twins.isEmpty()) return null

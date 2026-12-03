@@ -14,6 +14,7 @@ import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.editor.event.DocumentEvent
 import com.intellij.openapi.editor.event.DocumentListener
 import com.intellij.openapi.fileEditor.FileDocumentManager
+import com.intellij.openapi.components.service
 import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.Disposer
@@ -72,7 +73,7 @@ class LatherItView(
     )
 
     private fun closeEditor() {
-        val manager = FileEditorManager.getInstance(project)
+        val manager = project.service<FileEditorManager>()
         if (viewMode != "detail") return manager.closeFile(file)
         manager.openFiles.filter { it is LatherItNodeFile && it.projectFile == file && it.nodeId == nodeId }
             .forEach(manager::closeFile)

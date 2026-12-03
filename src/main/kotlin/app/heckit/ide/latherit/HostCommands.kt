@@ -15,6 +15,7 @@ import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.find.FindManager
 import com.intellij.find.findInProject.FindInProjectManager
 import com.intellij.openapi.actionSystem.impl.SimpleDataContext
+import com.intellij.openapi.components.service
 import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.ide.CopyPasteManager
 import com.intellij.openapi.project.Project
@@ -51,7 +52,7 @@ class HostCommands(
     /** Seitenleisten-Modus: Knoten als eigenen Editor-Tab öffnen (siehe [LatherItSidebar]). */
     private val openNode: (node: LatherItSidebar.NodeInfo, preview: Boolean) -> Unit = { _, _ -> },
     /** ⌘W: den eigenen Editor-Tab schließen (im Seitenleisten-Modus der Request-Tab, nicht die Projektdatei). */
-    private val closeEditor: () -> Unit = { FileEditorManager.getInstance(project).closeFile(file) },
+    private val closeEditor: () -> Unit = { project.service<FileEditorManager>().closeFile(file) },
 ) {
     /** Aufgeklappte Knoten und Auswahl im Baum (siehe [LatherItTreeStates]). */
     private val treeStates get() = project.getService(LatherItTreeStates::class.java)
