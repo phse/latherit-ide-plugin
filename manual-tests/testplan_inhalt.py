@@ -2224,6 +2224,26 @@ KAPITEL = [
                         "schritte": ["Icon in der linken Leiste ansehen: New UI normal, *View › Appearance › Compact Mode*, hell und dunkel."],
                         "erwartet": ["Scharf und gleich kräftig wie das Project-Icon daneben; aktiv weiß."],
                     },
+                    {
+                        "id": "SB-52", "titel": "Anlege-Dialoge als IDE-Dialog", "tag": "neu in 1.4",
+                        "schritte": [
+                            "Im Baum des Moduls ⇧⌘N drücken, `https://httpbin.org/anything/{id}.` eingeben, zusätzlich "
+                            "**POST** ankreuzen, **Create**.",
+                            "Erneut ⇧⌘N, einen mehrzeiligen cURL-Befehl einfügen (z. B. aus "
+                            "`dateien/schnipsel`), **Create**.",
+                            "⇧⌘N und ⌘I öffnen; jeden Dialog an der Titelleiste verschieben, an der Ecke vergrößern, "
+                            "schließen und erneut öffnen.",
+                            "⇧⌘N, Feld leeren bzw. alle Methoden abwählen, **Create**.",
+                        ],
+                        "erwartet": [
+                            "Beide Dialoge erscheinen als IDE-Dialog vor dem Fenster, nicht im schmalen Modul.",
+                            "Schritt 1: GET und POST auf `/anything/{id}` entstehen, der GET-Request ist ausgewählt; "
+                            "der Punkt am Ende fehlt.",
+                            "Schritt 2: Methode, Header und Body kommen aus dem Befehl.",
+                            "Schritt 3: Größe und Lage bleiben beim nächsten Öffnen erhalten.",
+                            "Schritt 4: Hinweis am Feld bzw. an den Methoden, der Dialog bleibt offen.",
+                        ],
+                    },
                 ],
             },
         ],

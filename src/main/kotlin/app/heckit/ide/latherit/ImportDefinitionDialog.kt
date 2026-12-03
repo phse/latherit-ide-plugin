@@ -13,7 +13,9 @@ import com.intellij.ui.dsl.builder.AlignX
 import com.intellij.ui.dsl.builder.panel
 import com.intellij.ui.layout.ComponentPredicate
 import java.awt.event.ItemEvent
+import com.intellij.ui.DocumentAdapter
 import javax.swing.JComponent
+import javax.swing.event.DocumentEvent
 
 /**
  * „WSDL / OpenAPI importieren“ als Dialog der IDE. Im Seitenleisten-Modul ist die Oberfläche zu schmal
@@ -58,8 +60,16 @@ class ImportDefinitionDialog(project: Project) : DialogWrapper(project) {
     init {
         title = LatherItBundle.message("import.title")
         setOKButtonText(LatherItBundle.message("import.run"))
+        isResizable = true
         init()
+        // Nach einem abgelehnten „Import“ bleibt OK sonst deaktiviert: bei jeder Änderung neu prüfen
+        location.textField.document.addDocumentListener(object : DocumentAdapter() {
+            override fun textChanged(e: DocumentEvent) = initValidation()
+        })
     }
+
+    /** Größe und Lage merkt sich die IDE. */
+    override fun getDimensionServiceKey() = "LatherIt.ImportDefinition"
 
     override fun createCenterPanel(): JComponent = panel {
         row { comment(LatherItBundle.message("import.sub")) }

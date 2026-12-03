@@ -62,6 +62,8 @@ intellijPlatform {
             <ul>
               <li><b>Cancel a running request</b>: while a request runs, <i>Send</i> becomes <i>Cancel</i> (also ⌘↵ / Ctrl+Enter).
                   Cancelling a test or load test no longer waits for a hanging request.</li>
+              <li>Sidebar module: <i>New REST Request</i> (Shift+Cmd+N / Shift+Ctrl+N) opens as an IDE dialog like the import;
+                  both dialogs can be moved and resized and remember their size and position.</li>
             </ul>
             <h3>1.3.1</h3>
             <ul>

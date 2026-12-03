@@ -111,6 +111,10 @@ class HostCommands(
             val dialog = ImportDefinitionDialog(project)
             if (dialog.showAndGet()) dialog.result() else null
         }
+        "new_rest_dialog" -> onEdt {
+            val dialog = NewRestRequestDialog(project, args.get("url")?.asString.orEmpty())
+            if (dialog.showAndGet()) dialog.result() else null
+        }
         "import_soapui" -> onEdt { LatherItProjects.importSoapUi(project, file.parent); null }
         "mock_start" -> background { mocks.start(args.string("mockId"), args.int("port"), args.get("public")?.asBoolean == true) }
         "mock_stop" -> background { mocks.stop(args.string("mockId")); null }
