@@ -2244,6 +2244,27 @@ KAPITEL = [
                             "Schritt 4: Hinweis am Feld bzw. an den Methoden, der Dialog bleibt offen.",
                         ],
                     },
+                    {
+                        "id": "SB-53", "titel": "Test aus dem Tab-Menü ausführen", "tag": "neu in 1.5",
+                        "schritte": [
+                            "Im Modul einen Test-Case und eine Test-Suite je als eigenen Tab öffnen, dann einen "
+                            "Request-Tab wählen.",
+                            "Rechtsklick auf den Tab des Test-Case, **Ausführen**.",
+                            "In der Mitteilung **Tab zeigen** klicken.",
+                            "Rechtsklick auf den Tab der Suite, **Ausführen**, und sofort danach noch einmal.",
+                            "Rechtsklick auf einen Request-Tab.",
+                            "In den Text-Tab der Projektdatei wechseln, den Namen eines Steps ändern; danach den "
+                            "Test-Case wieder per Tab-Menü ausführen und den Tab zeigen.",
+                        ],
+                        "erwartet": [
+                            "Schritt 2: Der Request-Tab bleibt gewählt; Mitteilung „<Name>: bestanden“ bzw. "
+                            "„fehlgeschlagen“.",
+                            "Schritt 3: Der Tab des Test-Case zeigt die Ergebnisse des Laufs.",
+                            "Schritt 4: Zweite Mitteilung „Es läuft noch ein anderer Test“, dann das Ergebnis der Suite.",
+                            "Schritt 5: Kein **Ausführen** im Menü.",
+                            "Schritt 6: Der Step trägt den neuen Namen, der Lauf nutzt den neuen Stand.",
+                        ],
+                    },
                 ],
             },
         ],

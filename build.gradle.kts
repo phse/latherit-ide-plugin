@@ -58,6 +58,18 @@ intellijPlatform {
             untilBuild = provider { null }
         }
         changeNotes = """
+            <h3>1.5.0</h3>
+            <ul>
+              <li><b>Search by word starts</b> like the IDE's <i>Go to File</i>: <code>exedate</code> finds
+                  <code>executeVacancyDateComponent</code> (camelCase, snake_case, kebab-case) - in Go to (Cmd+P / Ctrl+P),
+                  the tree filter and the request picker.</li>
+              <li>The endpoint field lists all known servers, including the addresses used by requests and test steps of the
+                  same interface or service - handy after a server move or to switch between test, staging and live.</li>
+              <li><b>Run tests from the tab menu</b>: right-click the tab of a test suite, case, step or load test and choose
+                  <i>Run</i> without switching to it. In the sidebar module this is in the IDE's editor tab menu, the result
+                  shows up as a notification.</li>
+              <li>Editor view: tabs in several rows and a maximum number of tabs (LatherIt settings).</li>
+            </ul>
             <h3>1.4.1</h3>
             <ul>
               <li>Fixed: 1.4.0 did not run in IDEs 2026.2 (NoSuchClassError for FileEditorManager.Companion).</li>

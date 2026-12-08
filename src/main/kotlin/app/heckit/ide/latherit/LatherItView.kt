@@ -67,10 +67,35 @@ class LatherItView(
     private val commands = HostCommands(
         project, file, mocks,
         reload = ::reloadLater,
-        ready = { loading.stopLoading() },
+        ready = ::onReady,
+        runFinished = { id, name, status -> LatherItRun.finished(project, file, id, name, status) },
         openNode = { node, preview -> LatherItSidebar.openNode(project, file, node, preview) },
         closeEditor = ::closeEditor,
     )
+
+    /** Die Oberfläche ist geladen; bis dahin gesammelte Ereignisse jetzt zustellen (nur auf dem EDT benutzt). */
+    private var uiReady = false
+    private val pendingEvents = mutableListOf<Pair<String, Any?>>()
+
+    private fun onReady() {
+        loading.stopLoading()
+        uiReady = true
+        pendingEvents.forEach { (event, payload) -> emit(event, payload) }
+        pendingEvents.clear()
+    }
+
+    /** Projektdatei dieser Ansicht */
+    internal val projectFile: VirtualFile get() = file
+
+    /**
+     * Test-Knoten ausführen (Tab-Menü „Ausführen“), auch wenn die Ansicht verdeckt ist. War die Datei inzwischen
+     * anderswo geändert, liest die Oberfläche sie vorher neu. Läuft auf dem EDT.
+     */
+    fun runNode(id: String) {
+        val payload = mapOf("id" to id, "reload" to changedElsewhere)
+        changedElsewhere = false
+        if (uiReady) emit("run-node", payload) else pendingEvents += "run-node" to payload
+    }
 
     private fun closeEditor() {
         val manager = project.service<FileEditorManager>()
