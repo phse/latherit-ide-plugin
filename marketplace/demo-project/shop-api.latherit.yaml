@@ -224,4 +224,20 @@ mockServices:
                 ],
                 "total": 23.80
               }
+          - id: mres-order-shipped
+            name: Order (shipped)
+            status: 200
+            mediaType: application/json
+            body: |
+              {
+                "id": "${id}",
+                "customer": "C-1007",
+                "status": "shipped",
+                "items": [
+                  { "sku": "TEA-GREEN-100", "name": "Green tea, 100 g", "quantity": 2, "price": 6.95 },
+                  { "sku": "MUG-STONE", "name": "Stoneware mug", "quantity": 1, "price": 9.90 }
+                ],
+                "total": 23.80,
+                "tracking": "DHL 0034 0434 1234 5678"
+              }
 definitions: {}
