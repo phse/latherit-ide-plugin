@@ -53,6 +53,8 @@ class HostCommands(
     private val openNode: (node: LatherItSidebar.NodeInfo, preview: Boolean) -> Unit = { _, _ -> },
     /** Ein per Tab-Menü gestarteter Test ist fertig (siehe [LatherItRun]): Knoten-ID, Name, Status. */
     private val runFinished: (id: String, name: String, status: String) -> Unit = { _, _, _ -> },
+    /** Testläufe in der Testansicht der IDE (siehe [LatherItTestConsole]); `null` in Tests */
+    private val testConsole: LatherItTestConsole? = null,
     /** ⌘W: den eigenen Editor-Tab schließen (im Seitenleisten-Modus der Request-Tab, nicht die Projektdatei). */
     private val closeEditor: () -> Unit = { project.service<FileEditorManager>().closeFile(file) },
 ) {
@@ -102,6 +104,11 @@ class HostCommands(
         }
         // ⇧⌘F im LatherIt-Tab: Find in Files der IDE mit dem dort markierten Text
         "ui_ready" -> onEdt { ready(); null }
+        "test_run_started" -> onEdt { testConsole?.started(args.string("runId"), args.string("name")); null }
+        "test_run_finished" -> onEdt {
+            val messages = args.getAsJsonArray("messages")?.map { it.asString }.orEmpty()
+            testConsole?.finished(args.string("runId"), messages, args.string("status")); null
+        }
         "run_finished" -> onEdt { runFinished(args.string("id"), args.string("name"), args.string("status")); null }
         "open_node" -> onEdt { openNode(nodeInfo(args), args.get("preview")?.asBoolean == true); null }
         "sidebar_nodes" -> onEdt {

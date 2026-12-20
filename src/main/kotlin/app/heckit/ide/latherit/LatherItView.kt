@@ -64,11 +64,13 @@ class LatherItView(
      */
     private val sharedMocks: MockServers? = if (viewMode == "detail") LatherItSidebar.getInstance(project).navView?.mocks else null
     internal val mocks: MockServers = sharedMocks ?: MockServers(::emit)
+    private val testConsole = LatherItTestConsole(project) { emit("cancel-run", null) }
     private val commands = HostCommands(
         project, file, mocks,
         reload = ::reloadLater,
         ready = ::onReady,
         runFinished = { id, name, status -> LatherItRun.finished(project, file, id, name, status) },
+        testConsole = testConsole,
         openNode = { node, preview -> LatherItSidebar.openNode(project, file, node, preview) },
         closeEditor = ::closeEditor,
     )
@@ -80,12 +82,23 @@ class LatherItView(
     private fun onReady() {
         loading.stopLoading()
         uiReady = true
+        // Import aus dem Projektbaum, der vor dem Laden dieser Ansicht angefragt wurde
+        if (viewMode != "detail") LatherItImports.takePending(project, file)?.let { importDefinitions(it) }
         pendingEvents.forEach { (event, payload) -> emit(event, payload) }
         pendingEvents.clear()
     }
 
     /** Projektdatei dieser Ansicht */
     internal val projectFile: VirtualFile get() = file
+
+    /** WSDL/OpenAPI-Dateien ins Projekt dieser Ansicht importieren (siehe [LatherItImports]). Läuft auf dem EDT. */
+    fun importDefinitions(locations: List<String>) {
+        val payload = mapOf("locations" to locations)
+        if (uiReady) emit("import-definitions", payload) else pendingEvents += "import-definitions" to payload
+    }
+
+    /** Ganze Oberfläche oder Baum - nur dort lässt sich importieren */
+    internal val canImport: Boolean get() = viewMode != "detail"
 
     /**
      * Test-Knoten ausführen (Tab-Menü „Ausführen“), auch wenn die Ansicht verdeckt ist. War die Datei inzwischen
@@ -131,6 +144,8 @@ class LatherItView(
         Disposer.register(this, query)
         // Mocks enden mit dem Tab - vor dem Browser, damit kein Request mehr an ihn geht
         if (sharedMocks == null) Disposer.register(this) { mocks.stopAll() }
+        Disposer.register(this) { testConsole.dispose() }
+        LatherItImports.register(this)
 
         query.addHandler { request ->
             onCall(request)
