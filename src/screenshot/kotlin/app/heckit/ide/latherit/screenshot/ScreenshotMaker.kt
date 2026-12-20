@@ -75,24 +75,34 @@ object ScreenshotMaker {
         shot(frame, view, File(out, "02-stacked.png"))
         js(view, "document.querySelector('button[title^=\"Response neben\"], button[title^=\"Show response next\"]').click()")
 
+        // Antwortverlauf: zweites Senden liefert per Sequenz "shipped", Vergleich mit der vorherigen Antwort
+        js(view, "document.querySelector('button.send').click()")
+        Thread.sleep(1500)
+        js(view, "document.querySelector('button.history-button').click()")
+        Thread.sleep(400)
+        js(view, "[...document.querySelectorAll('.action-menu button')].find((b) => /Compare with previous|Mit vorheriger/.test(b.textContent))?.click()")
+        Thread.sleep(1200)
+        shot(frame, view, File(out, "03-history.png"))
+        js(view, "[...document.querySelectorAll('button')].find((b) => /End comparison|Vergleich beenden/.test(b.textContent))?.click()")
+
         select(view, "req-orders-create")
         js(view, "document.querySelector('button.send').click()")
         Thread.sleep(1200)
         select(view, "mock-shop", expand = listOf("mock-shop"))
         js(view, "document.querySelector('.log tbody tr, .log li, .log button')?.click()")
         Thread.sleep(800)
-        shot(frame, view, File(out, "03-mock.png"))
+        shot(frame, view, File(out, "04-mock.png"))
 
         select(view, "case-orders", expand = listOf("suite-smoke", "case-orders"))
         js(view, "$STORES store('tests').runCase('case-orders')")
         Thread.sleep(2500)
-        shot(frame, view, File(out, "04-tests.png"))
+        shot(frame, view, File(out, "05-tests.png"))
 
         // Projektübersicht mit Umgebungen
         select(view, "demo-project")
         js(view, "document.querySelector('.project-view h2:nth-of-type(2)')?.scrollIntoView({ block: 'start' })")
         Thread.sleep(600)
-        shot(frame, view, File(out, "06-environments.png"))
+        shot(frame, view, File(out, "07-environments.png"))
 
         js(view, "$STORES store('mocks').stop('mock-shop')")
         sidebarModule(project, frame, view)
@@ -129,7 +139,7 @@ object ScreenshotMaker {
             Thread.sleep(1500)
             if (js(detail, "return !document.querySelector('.response .error, .response-error, [class*=error]')").contains("true")) break
         }
-        shot(frame, listOf(tree, detail), File(outDir!!, "05-sidebar.png"))
+        shot(frame, listOf(tree, detail), File(outDir!!, "06-sidebar.png"))
         js(tree, "$STORES store('mocks').stop('mock-shop')")
     }
 

@@ -60,6 +60,11 @@ intellijPlatform {
             untilBuild = provider { null }
         }
         changeNotes = """
+            <h3>1.6.1</h3>
+            <ul>
+              <li>Response history: keeps every response of the session again, not only the latest one, so
+                  <i>Compare with previous</i> works.</li>
+            </ul>
             <h3>1.6.0</h3>
             <ul>
               <li><b>Response history</b> per request: look at earlier responses and compare any of them side by side

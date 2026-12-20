@@ -42,8 +42,16 @@ Defined in the project overview, stored in the project file. The active environm
 | WSDL / OpenAPI | **⌘I** (Ctrl+I), URL or file; recognized by content. OpenAPI 3.x and Swagger 2.0 as JSON or YAML: servers → endpoints, paths → resources, one sample request per operation (body from the example or generated from the schema). Optional query and header parameters start disabled |
 | Login for the import | *Authentication* in the import dialog (Basic, Bearer, Digest, NTLM, placeholders allowed); optionally also set on the imported requests |
 | cURL → request | paste a cURL command into *New REST request* (**⇧⌘N**): method, headers, body, `-u`, query. `-F` (multipart) is not supported and reported |
-| Request → cURL | *Sent* tab of the response, button *cURL* (values after property expansion; authentication only as a comment) |
+| From the Project view | right-click a WSDL or OpenAPI file (or its editor tab): *Import into LatherIt*; with several project files you pick one, without one a new project file is created next to the source |
+| Request → code | *Sent* tab of the response, button *As code*: cURL, JavaScript (fetch), Python (requests), PHP (Guzzle), Kotlin (OkHttp) (values after property expansion; authentication only as a comment) |
 | Binary responses | *Show as hex* |
+
+## Response history and test runs
+
+| | |
+| --- | --- |
+| Response history | clock button next to the response status: earlier responses of the request (up to 20, kept per computer, not in the project file); *Compare with previous* shows both side by side |
+| Test runs | running a test suite, case or step also opens the IDE's test runner (Run tool window) with passed/failed steps and assertion messages; *Stop* cancels the run |
 
 ## Try it in two minutes
 
