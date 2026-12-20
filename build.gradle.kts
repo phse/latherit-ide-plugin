@@ -43,6 +43,8 @@ dependencies {
             create(IntelliJPlatformType.PhpStorm, providers.gradleProperty("platformVersion").get())
         }
         bundledPlugin("com.intellij.modules.jcef")
+        // Testansicht (SMTestRunner) für Testläufe - ab 2026.2 ein eigenes mitgeliefertes Plugin
+        bundledPlugin("intellij.testRunner.plugin")
         // Für Tests mit echter IDE-Umgebung (Dokumente, VFS, Befehle), siehe HostCommandsTest
         testFramework(TestFrameworkType.Platform)
     }
@@ -58,6 +60,17 @@ intellijPlatform {
             untilBuild = provider { null }
         }
         changeNotes = """
+            <h3>1.6.0</h3>
+            <ul>
+              <li><b>Response history</b> per request: look at earlier responses and compare any of them side by side
+                  with the latest one.</li>
+              <li><b>Test runs in the IDE's test runner</b> (Run tool window): passed and failed steps with their
+                  assertion messages; <i>Stop</i> cancels the run.</li>
+              <li><b>Import into LatherIt</b>: right-click a WSDL or OpenAPI file in the Project view or its editor tab.
+                  Without a LatherIt project, a new one is created next to the file.</li>
+              <li>Copy a sent request as code: JavaScript (fetch), Python (requests), PHP (Guzzle) or Kotlin (OkHttp),
+                  besides cURL.</li>
+            </ul>
             <h3>1.5.0</h3>
             <ul>
               <li><b>Search by word starts</b> like the IDE's <i>Go to File</i>: <code>exedate</code> finds

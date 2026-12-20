@@ -38,6 +38,13 @@ object LatherItProjects {
         open(project, createFile(project, target, name))
     }
 
+    /** Für den Import einer WSDL/OpenAPI ohne vorhandenes Projekt: Projektdatei neben der Quelle anlegen (noch nicht öffnen). */
+    fun createForImport(project: Project, source: VirtualFile): VirtualFile? {
+        val target = source.parent ?: project.guessProjectDir() ?: return null
+        val name = askName(project, target, LatherItBundle.message("dialog.newProject.title"), source.nameWithoutExtension) ?: return null
+        return createFile(project, target, name)
+    }
+
     /** Wählt eine Projektdatei und öffnet sie in einem Editor-Tab. */
     fun chooseAndOpen(project: Project, directory: VirtualFile?) {
         val descriptor = FileChooserDescriptorFactory.singleFile()

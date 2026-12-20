@@ -14,13 +14,16 @@
 <h3>Features</h3>
 <ul>
   <li>Import WSDLs, generate sample requests, send them and inspect the response.</li>
+  <li>Response history per request: look at earlier responses and compare them side by side with the latest.</li>
+  <li>Right-click a WSDL or OpenAPI file in the Project view: <b>Import into LatherIt</b>.</li>
   <li>Import OpenAPI/Swagger (JSON or YAML) as REST services with parameters and sample bodies - also from URLs
       that need a login.</li>
   <li>REST requests with query, path, matrix and header parameters; paste a cURL command to create one, copy any
-      sent request as cURL.</li>
+      sent request as cURL, JavaScript (fetch), Python (requests), PHP (Guzzle) or Kotlin (OkHttp).</li>
   <li>Environments (e.g. dev, staging, live) that override project properties; the active one is chosen per
       computer, not stored in the project file.</li>
-  <li>Test suites with assertions, property transfers and scripts (JavaScript).</li>
+  <li>Test suites with assertions, property transfers and scripts (JavaScript); test runs also show up in the IDE's
+      test runner (Run tool window) with passed/failed steps and assertion messages.</li>
   <li>Hex view for binary responses.</li>
   <li>Mock services for SOAP and REST, running inside the IDE while the editor tab is open.</li>
   <li>Authentication: Basic, Bearer, Digest and NTLM.</li>
@@ -50,6 +53,7 @@
 
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.jcef</depends>
+    <depends>intellij.testRunner.plugin</depends>
 
     <resource-bundle>messages.LatherItBundle</resource-bundle>
 
@@ -86,6 +90,10 @@
         </action>
         <action id="LatherIt.ImportSoapUi" class="app.heckit.ide.latherit.ImportSoapUiProjectAction" icon="/icons/latherit.svg">
             <add-to-group group-id="NewGroup" anchor="after" relative-to-action="LatherIt.NewProject"/>
+        </action>
+        <action id="LatherIt.ImportDefinition" class="app.heckit.ide.latherit.ImportDefinitionAction" icon="/icons/latherit.svg">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorTabPopupMenu" anchor="last"/>
         </action>
         <!-- Seitenleisten-Modus: Test aus dem Kontextmenü eines Editor-Tabs starten -->
         <group id="LatherIt.EditorTabRun">
